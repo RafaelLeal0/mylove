@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Surpresa de Amor</title>
+
+<style>
+/* -------------------------------------
+   ESTILOS GERAIS
+------------------------------------- */
+body {
+    margin: 0;
+    padding: 0;
+    height: 100vh;
+    overflow: hidden; 
+    cursor: pointer;
+    background: linear-gradient(180deg, #ffe6f2, #ffccdf); 
+    display: flex;
+    justify-content: center; /* Centraliza o .container horizontalmente */
+    align-items: center;   /* Centraliza o .container verticalmente */
+    font-family: "Poppins", sans-serif;
+}
+
+/* CONTAINER CENTRALIZADO */
+.container {
+    width: 90%;
+    max-width: 450px;
+    text-align: center; /* Garante que o texto seja centralizado */
+    padding: 20px;
+    box-sizing: border-box; 
+    z-index: 10; 
+    position: relative; 
+    
+    /* Adicionado: Configura o container para ser um flex container 
+       e centralizar itens internos, se necessário, mas o text-align já ajuda */
+    display: flex;
+    flex-direction: column;
+    align-items: center; /* Garante que a imagem e outros blocos se centrem */
+}
+
+/* FOTO */
+#foto {
+    width: 200px;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 20px;
+    
+    /* MODIFICAÇÃO CHAVE: Auto margins centralizam um bloco dentro de um flex-item */
+    margin: 0 auto 20px auto; 
+    
+    display: none;
+    box-shadow: 0 8px 20px rgba(255, 0, 100, 0.4);
+    animation: fadeFoto 0.4s ease forwards;
+    transition: all 0.3s ease;
+}
+
+/* TÍTULO */
+#mensagem {
+    font-size: 26px; 
+    font-weight: 800;
+    color: #ff2f87;
+    display: none;
+    margin-bottom: 20px;
+    text-align: center;
+    text-shadow: 1px 1px 3px rgba(255, 255, 255, 0.8);
+}
+
+/* TEXTO */
+#extra {
+    font-size: 16px;
+    color: #c8005f;
+    line-height: 1.6;
+    max-width: 100%;
+    display: none;
+    text-align: center;
+    padding: 0 10px;
+}
+
+/* -------------------------------------
+   EFEITO DE FUNDO - CORAÇÕES FLUTUANTES
+------------------------------------- */
+
+/* Estilo para as "bolhas" do fundo */
+.bolha {
+    position: absolute;
+    bottom: -150px; 
+    background: rgba(255, 100, 150, 0.5); 
+    border-radius: 50% 50% 0 0 / 100% 100% 0 0; 
+    opacity: 0.6;
+    animation: flutuar linear infinite;
+    z-index: 0; 
+    transform: rotate(45deg); 
+    box-shadow: 0 0 15px rgba(255, 100, 150, 0.8);
+}
+
+.bolha::before, .bolha::after {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background: inherit;
+}
+
+.bolha::before {
+    left: 50%;
+    top: 0;
+}
+
+.bolha::after {
+    left: 0;
+    top: 50%;
+}
+
+/* Animação para fazer as bolhas subirem */
+@keyframes flutuar {
+    0% {
+        transform: translateY(0) rotate(45deg);
+        opacity: 0.6;
+    }
+    100% {
+        transform: translateY(-100vh) rotate(45deg); 
+        opacity: 0;
+    }
+}
+
+/* Animação de entrada da foto */
+@keyframes fadeFoto {
+    from { opacity: 0; transform: scale(0.75); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+/* -------------------------------------
+   RESPONSIVIDADE 📱
+------------------------------------- */
+@media (max-width: 480px) {
+    .container {
+        padding: 10px;
+    }
+    #foto {
+        width: 150px;
+        height: 170px;
+        /* A centralização por margin: auto continua funcionando */
+    }
+    #mensagem {
+        font-size: 22px;
+    }
+    #extra {
+        font-size: 15px;
+    }
+}
+
+/* Estilo para os corações que aparecem ao clicar */
+.heart {
+    position: fixed;
+    animation: pulsar 0.8s ease-out forwards;
+    pointer-events: none;
+    text-shadow: 0 0 5px rgba(255, 255, 255, 0.8);
+}
+
+@keyframes pulsar {
+    0% { transform: scale(0.5); opacity: 1; }
+    50% { transform: scale(1.5); opacity: 0.8; }
+    100% { transform: scale(0); opacity: 0; }
+}
+
+</style>
+</head>
+<body onclick="mostrar(event)">
+
+<div class="container">
+    <img id="foto">
+
+    <div id="mensagem">Eu te amo muito meu amorzinho</div>
+
+    <div id="extra">
+        Fiz esse site para mostrar pra você o quão especial você é para minha vida,
+        desde o dia que começamos a conversar até agora o meu amor por você só cresce,
+        saiba que você pode contar comigo em qualquer situação.
+    </div>
+</div>
+
+
+<script>
+    /* =============================================
+        LISTA DE FOTOS
+    ============================================= */
+    const fotos = [
+        "img1.jpg", 
+        "img2.jpg",
+        "img3.jpg",
+        "img4.jpg",
+    ];
+
+
+    /* =============================================
+        GERAR CORAÇÕES FLUTUANTES (BOLHAS)
+    ============================================= */
+    function criarBolhas() {
+        for (let i = 0; i < 15; i++) { 
+            let bolha = document.createElement("div");
+            bolha.classList.add("bolha");
+
+            let size = Math.random() * 80 + 60; 
+            bolha.style.width = size + "px";
+            bolha.style.height = size + "px";
+
+            bolha.style.left = Math.random() * 100 + "vw"; 
+
+            bolha.style.animationDelay = Math.random() * 10 + "s";
+            
+            let duration = Math.random() * 10 + 15; 
+            bolha.style.animationDuration = duration + "s";
+
+            document.body.appendChild(bolha);
+        }
+    }
+    criarBolhas();
+
+
+    /* =============================================
+        MOSTRAR TUDO AO CLICAR
+    ============================================= */
+    let isVisible = false; 
+    let hideTimer;
+
+    function mostrar(event) {
+        if (isVisible) {
+            clearTimeout(hideTimer);
+            criarCoracoes(event.clientX, event.clientY);
+        } else {
+            let img = document.getElementById("foto");
+            let msg = document.getElementById("mensagem");
+            let extra = document.getElementById("extra");
+
+            let random = Math.floor(Math.random() * fotos.length);
+            img.src = fotos[random];
+
+            img.style.display = "block";
+            msg.style.display = "block";
+            extra.style.display = "block";
+            isVisible = true;
+
+            criarCoracoes(event.clientX, event.clientY);
+        }
+
+        hideTimer = setTimeout(() => {
+            let img = document.getElementById("foto");
+            let msg = document.getElementById("mensagem");
+            let extra = document.getElementById("extra");
+
+            img.style.display = "none";
+            msg.style.display = "none";
+            extra.style.display = "none";
+            isVisible = false;
+        }, 7000);
+    }
+
+
+    /* =============================================
+        CORAÇÕES NO CLIQUE
+    ============================================= */
+    function criarCoracoes(x, y) {
+        for (let i = 0; i < 8; i++) {
+            let heart = document.createElement("div");
+            heart.classList.add("heart");
+            
+            heart.innerHTML = "💖"; 
+
+            heart.style.left = x + (Math.random() * 60 - 30) + "px";
+            heart.style.top = y + (Math.random() * 60 - 30) + "px";
+            
+            heart.style.fontSize = (25 + Math.random() * 15) + "px"; 
+
+            document.body.appendChild(heart);
+            setTimeout(() => heart.remove(), 800); 
+        }
+    }
+</script>
+
+</body>
+</html>
